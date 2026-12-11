@@ -17,6 +17,11 @@ const playfairSC = Playfair_Display_SC({
 export const metadata: Metadata = {
   title: "The Seven Deadly Sins | Nanatsu no Taizai",
   description: "Official portal of Nanatsu no Taizai - The Seven Deadly Sins",
+  icons: {
+    icon: "/logo.png",
+    shortcut: "/logo.png",
+    apple: "/logo.png",
+  },
 };
 
 export default function RootLayout({
