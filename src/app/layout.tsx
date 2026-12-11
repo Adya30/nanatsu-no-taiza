@@ -1,15 +1,11 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Playfair_Display_SC } from "next/font/google";
+import { Outfit, Playfair_Display_SC } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const outfit = Outfit({
+  variable: "--font-outfit",
   subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800", "900"],
 });
 
 const playfairSC = Playfair_Display_SC({
@@ -31,7 +27,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${playfairSC.variable} h-full antialiased`}
+      className={`${outfit.variable} ${playfairSC.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-[#FDF0DE] text-zinc-900 selection:bg-[#780000] selection:text-white">
         {children}

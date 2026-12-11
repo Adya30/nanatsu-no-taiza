@@ -10,10 +10,10 @@ import BackgroundOrnaments from "@/components/BackgroundOrnaments";
 
 export default function Home() {
   return (
-    <main className="relative min-h-screen bg-[#FDF0DE] flex flex-col overflow-x-hidden selection:bg-[#780000] selection:text-white">
+    <main className="relative min-h-screen bg-[#FDF0DE] flex flex-col overflow-x-clip selection:bg-[#780000] selection:text-white">
       <BackgroundOrnaments />
 
-      <div className="relative md:sticky md:top-0 z-50">
+      <div className="sticky top-0 z-50">
         <Navbar />
       </div>
 

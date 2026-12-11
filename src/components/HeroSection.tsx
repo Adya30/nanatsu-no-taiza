@@ -15,7 +15,7 @@ export default function HeroSection() {
                 className="w-10 h-13 sm:w-13 sm:h-16 lg:w-14 lg:h-17 object-contain"
               />
             </div>
-            <h1 className="flex-1 font-serif font-black text-[26px] xs:text-[30px] sm:text-4xl lg:text-[46px] text-black uppercase tracking-tight leading-tight">
+            <h1 className="flex-1 font-title font-black text-[26px] xs:text-[30px] sm:text-4xl lg:text-[46px] text-black uppercase tracking-tight leading-tight">
               Nanatsu No Taiza
             </h1>
           </div>
@@ -51,14 +51,14 @@ export default function HeroSection() {
         </div>
 
         <div className="order-1 lg:order-2 flex-1 flex items-center justify-center lg:justify-end shrink-0 w-full pt-4 sm:pt-6 lg:pt-0">
-          <div className="relative flex items-center justify-center w-full max-w-[460px] sm:max-w-[520px] lg:max-w-[620px] xl:max-w-[660px]">
+          <div className="relative flex items-center justify-center w-full max-w-[450px] sm:max-w-[510px] lg:max-w-[610px] xl:max-w-[650px]">
             <Image
               src="/hero-img.png"
               alt="Nanatsu no Taizai - The Seven Deadly Sins"
-              width={750}
-              height={750}
+              width={740}
+              height={740}
               priority
-              className="w-full h-auto max-h-[46vh] sm:max-h-[54vh] lg:max-h-[78vh] xl:max-h-[82vh] object-contain drop-shadow-2xl lg:drop-shadow-none hover:scale-[1.01] transition-transform duration-300"
+              className="w-full h-auto max-h-[45vh] sm:max-h-[52vh] lg:max-h-[74vh] xl:max-h-[80vh] object-contain drop-shadow-2xl lg:drop-shadow-none hover:scale-[1.01] transition-transform duration-300"
             />
           </div>
         </div>

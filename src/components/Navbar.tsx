@@ -2,10 +2,23 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+
+  const toggleMusic = () => {
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    if (audio.paused) {
+      void audio.play().catch(() => setIsPlaying(false));
+    } else {
+      audio.pause();
+    }
+  };
 
   const navLinks = [
     {
@@ -66,6 +79,16 @@ export default function Navbar() {
 
   return (
     <header className="w-full flex items-center justify-between relative z-50">
+      <audio
+        ref={audioRef}
+        src="/music.mp3"
+        loop
+        preload="none"
+        onPlay={() => setIsPlaying(true)}
+        onPause={() => setIsPlaying(false)}
+        className="hidden"
+      />
+
       <nav className="bg-[#780000] text-white w-full md:flex-1 flex items-center justify-between px-4 sm:px-6 md:px-10 py-3 sm:py-3.5 md:rounded-br-[50px] shadow-lg md:mr-4">
         <Link href="/" className="flex items-center shrink-0">
           <Image
@@ -94,16 +117,23 @@ export default function Navbar() {
 
         <div className="flex md:hidden items-center gap-2">
           <button
-            title="Play Music"
-            className="p-1 rounded-full hover:bg-red-900/60 transition active:scale-95"
-            aria-label="Play Music"
+            type="button"
+            onClick={toggleMusic}
+            title={isPlaying ? "Pause Music" : "Play Music"}
+            aria-label={isPlaying ? "Pause Music" : "Play Music"}
+            aria-pressed={isPlaying}
+            className="p-1 rounded-full hover:bg-red-900/60 transition active:scale-95 cursor-pointer"
           >
             <Image
               src="/playmusic.png"
               alt="Dragon Sin of Wrath"
               width={34}
               height={34}
-              className="w-8 h-8 object-contain invert"
+              className={`w-8 h-8 object-contain invert transition-opacity ${
+                isPlaying
+                  ? "opacity-100 animate-[spin_6s_linear_infinite]"
+                  : "opacity-70"
+              }`}
             />
           </button>
 
@@ -124,15 +154,26 @@ export default function Navbar() {
       </nav>
 
       <div className="hidden md:flex shrink-0 pr-6 lg:pr-10 items-center justify-center">
-        <Link href="#dragon-mark" title="Dragon Sin of Wrath">
+        <button
+          type="button"
+          onClick={toggleMusic}
+          title={isPlaying ? "Pause Music" : "Play Music"}
+          aria-label={isPlaying ? "Pause Music" : "Play Music"}
+          aria-pressed={isPlaying}
+          className="cursor-pointer"
+        >
           <Image
             src="/playmusic.png"
             alt="Dragon Sin of Wrath Crest"
             width={64}
             height={64}
-            className="w-12 h-12 lg:w-16 lg:h-16 object-contain hover:rotate-12 transition-transform duration-300 drop-shadow-sm cursor-pointer"
+            className={`w-12 h-12 lg:w-16 lg:h-16 object-contain transition-transform duration-300 drop-shadow-sm ${
+              isPlaying
+                ? "animate-[spin_6s_linear_infinite] drop-shadow-[0_0_10px_rgba(251,191,36,0.9)]"
+                : "hover:rotate-12"
+            }`}
           />
-        </Link>
+        </button>
       </div>
 
       {isOpen && (

@@ -1,144 +1,108 @@
+"use client";
+
+type Season = {
+  label: string;
+  title: string;
+  year: string;
+  src: string;
+  bgGradient: string;
+};
+
 export default function AnimeSection() {
-  const animeSeasons = [
-    {
-      season: "Season 1",
-      title: "The Seven Deadly Sins",
-      episodes: "24 Episodes + 2 OVAs",
-      studio: "A-1 Pictures",
-      year: "2014 - 2015",
-      badge: "The Beginning",
-      synopsis:
-        "Princess Elizabeth escapes the Holy Knight coup in Liones and stumbles upon the Boar Hat tavern, teaming up with Meliodas to assemble the scattered Sins.",
-    },
-    {
-      season: "Season 2",
-      title: "Revival of the Commandments",
-      episodes: "24 Episodes",
-      studio: "A-1 Pictures",
-      year: "2018",
-      badge: "Demon Clan Rises",
-      synopsis:
-        "Fraudrin unseals the Ten Commandments. The Sins must unlock their hidden power and search for the formidable Lion's Sin of Pride, Lord Escanor.",
-    },
-    {
-      season: "Season 3",
-      title: "Wrath of the Gods",
-      episodes: "24 Episodes",
-      studio: "Studio Deen",
-      year: "2019 - 2020",
-      badge: "The 3,000 Year Holy War",
-      synopsis:
-        "King and Diane are sent back in time to experience the ancient Holy War firsthand, unveiling Meliodas and Elizabeth's tragic curse.",
-    },
-    {
-      season: "Season 4",
-      title: "Dragon's Judgement",
-      episodes: "24 Episodes",
-      studio: "Studio Deen",
-      year: "2021",
-      badge: "Final Battle",
-      synopsis:
-        "Meliodas seeks to become the Demon King to shatter the eternal curse, leading to a fateful battle between comrades in Purgatory and Britannia.",
-    },
+  const seasons: Season[] = [
+    { label: "Season 1", title: "The Seven Deadly Sins", year: "2014–2015", src: "https://i.pinimg.com/1200x/71/4b/3e/714b3e68b7885ffd2ad0e900056542f2.jpg", bgGradient: "from-purple-900 to-zinc-900" },
+    { label: "Season 2", title: "Revival of the Commandments", year: "2018", src: "https://i.pinimg.com/1200x/6b/e4/96/6be4960ffb7fe4aed2afb5e7c842d13c.jpg", bgGradient: "from-red-900 to-rose-950" },
+    { label: "Season 3", title: "Wrath of the Gods", year: "2019–2020", src: "https://i.pinimg.com/736x/90/d3/88/90d38828a8aa26fca7921cd215901b94.jpg", bgGradient: "from-amber-700 to-yellow-900" },
+    { label: "Season 4", title: "Dragon's Judgement", year: "2021", src: "https://i.pinimg.com/1200x/c0/3b/2b/c03b2ba85ab9a32fde3373262468c2b4.jpg", bgGradient: "from-blue-900 to-slate-900" },
   ];
 
   const movies = [
-    { title: "Prisoners of the Sky", type: "Anime Feature Film", year: "2018", runtime: "99 min" },
-    { title: "Cursed by Light", type: "Canonical Movie Finale", year: "2021", runtime: "80 min" },
-    { title: "Grudge of Edinburgh (Part 1 & 2)", type: "CGI Sequel Film Series", year: "2022 - 2023", runtime: "2 Parts" },
+    { title: "Prisoners of the Sky", year: "2018" },
+    { title: "Cursed by Light", year: "2021" },
+    { title: "Grudge of Edinburgh", year: "2022–2023" },
   ];
 
   return (
     <section id="anime" className="w-full py-20 px-6 sm:px-10 lg:px-16 scroll-mt-20">
-      <div className="max-w-7xl mx-auto space-y-12">
-        <div className="text-center space-y-3">
-          <div className="inline-flex items-center gap-2 bg-[#780000]/10 border border-[#780000]/30 text-[#780000] px-4 py-1.5 rounded-full text-xs font-serif font-bold uppercase tracking-widest">
-            Animated Saga
-          </div>
-          <h2 className="font-serif font-black text-3xl sm:text-4xl lg:text-5xl text-zinc-950 uppercase tracking-tight">
-            Anime Watch Order
-          </h2>
-          <div className="w-24 h-1 bg-[#780000] mx-auto rounded-full" />
-          <p className="max-w-xl mx-auto text-zinc-700 text-sm sm:text-base leading-relaxed">
-            The complete television series and movie chronology soundtracked by legendary composer Hiroyuki Sawano.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {animeSeasons.map((item, idx) => (
-            <div
-              key={idx}
-              className="group bg-[#fff9f0] border border-amber-900/15 rounded-2xl p-6 sm:p-7 shadow-md hover:shadow-xl hover:border-amber-900/30 transition-all duration-300 flex flex-col justify-between"
-            >
-              <div className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-serif font-black text-[#780000] uppercase tracking-wider">
-                    {item.season}
-                  </span>
-                  <span className="text-[11px] font-mono bg-zinc-900 text-zinc-100 px-2.5 py-0.5 rounded">
-                    {item.year}
-                  </span>
-                </div>
-
-                <div>
-                  <h3 className="font-serif font-black text-2xl text-zinc-950 group-hover:text-[#780000] transition-colors">
-                    {item.title}
-                  </h3>
-                  <div className="flex items-center gap-3 text-xs text-amber-900 font-medium mt-1">
-                    <span>🎬 {item.episodes}</span>
-                    <span>•</span>
-                    <span>🏢 {item.studio}</span>
-                  </div>
-                </div>
-
-                <p className="text-xs sm:text-sm text-zinc-600 leading-relaxed pt-1">
-                  {item.synopsis}
-                </p>
-              </div>
-
-              <div className="mt-6 pt-4 border-t border-amber-900/10 flex items-center justify-between">
-                <span className="text-[11px] font-serif font-bold uppercase text-emerald-700 bg-emerald-500/10 px-2.5 py-1 rounded">
-                  {item.badge}
-                </span>
-                <button
-                  type="button"
-                  className="text-xs font-serif font-bold text-[#780000] hover:text-[#550000] flex items-center gap-1 cursor-pointer"
-                >
-                  Stream Now →
-                </button>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <div className="bg-[#fff9f0] border border-amber-900/15 rounded-3xl p-6 sm:p-8 space-y-4 shadow-md">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <h3 className="font-serif font-bold text-xl sm:text-2xl text-zinc-950">
-              Theatrical Films & Specials
-            </h3>
-            <span className="text-xs font-serif font-bold uppercase text-amber-900">
-              Complete Cinematic Releases
-            </span>
+      <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-20 items-center">
+        <div className="space-y-8">
+          <div className="space-y-4">
+            <h2 className="font-title font-black text-4xl sm:text-5xl leading-[1.05] text-zinc-950">
+              The Anime
+            </h2>
+            <div className="w-20 h-1 bg-[#780000] rounded-full" />
+            <p className="max-w-md text-zinc-700 text-base leading-relaxed">
+              Four seasons and three films, scored by Hiroyuki Sawano.
+            </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            {movies.map((mov, i) => (
-              <div
-                key={i}
-                className="bg-white/80 border border-amber-900/10 rounded-xl p-4 shadow-sm hover:shadow-md transition"
+          <ul className="divide-y divide-amber-900/15 border-y border-amber-900/15">
+            {seasons.map((s) => (
+              <li
+                key={s.label}
+                className="group flex items-center justify-between gap-4 py-3.5 cursor-pointer"
               >
-                <span className="text-[10px] font-mono uppercase bg-amber-500/10 text-amber-800 px-2 py-0.5 rounded">
-                  {mov.year} • {mov.runtime}
-                </span>
-                <h4 className="font-serif font-bold text-base text-zinc-900 mt-2">
-                  {mov.title}
-                </h4>
-                <p className="text-xs text-zinc-500 mt-0.5">{mov.type}</p>
-              </div>
+                <div>
+                  <p className="text-xs font-serif font-bold text-[#780000]">{s.label}</p>
+                  <p className="font-serif font-bold text-zinc-950 group-hover:text-[#780000] transition-colors">
+                    {s.title}
+                  </p>
+                </div>
+                <span className="text-sm text-zinc-500 shrink-0">{s.year}</span>
+              </li>
             ))}
+          </ul>
+
+          <div className="space-y-3">
+            <p className="font-serif font-bold text-sm text-zinc-950">Films</p>
+            <ul className="flex flex-wrap gap-2">
+              {movies.map((m) => (
+                <li
+                  key={m.title}
+                  className="px-3.5 py-1.5 rounded-full border border-[#780000]/30 bg-[#fff9f0] text-sm font-serif font-semibold text-[#780000]"
+                >
+                  {m.title} <span className="text-zinc-500 font-normal">· {m.year}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 w-full max-w-md mx-auto lg:max-w-none">
+          <div className="space-y-3 sm:space-y-4">
+            <Poster item={seasons[0]} />
+            <Poster item={seasons[2]} />
+          </div>
+          <div className="space-y-3 sm:space-y-4 pt-8 sm:pt-12">
+            <Poster item={seasons[1]} />
+            <Poster item={seasons[3]} />
           </div>
         </div>
       </div>
     </section>
+  );
+}
+
+function Poster({ item }: { item: Season }) {
+  return (
+    <div
+      className={`group relative aspect-[2/3] w-full rounded-2xl overflow-hidden bg-gradient-to-br ${item.bgGradient} shadow-lg`}
+    >
+      {item.src && (
+        <img
+          src={item.src}
+          alt={`${item.label}: ${item.title}`}
+          loading="lazy"
+          referrerPolicy="no-referrer"
+          onError={(e) => {
+            e.currentTarget.style.display = "none";
+          }}
+          className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+        />
+      )}
+      <div className="absolute inset-x-0 bottom-0 p-3 sm:p-4 bg-gradient-to-t from-black/80 to-transparent">
+        <p className="font-serif font-bold text-xs sm:text-sm text-white">{item.label}</p>
+      </div>
+    </div>
   );
 }
